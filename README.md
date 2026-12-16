@@ -8,6 +8,16 @@ port is a separate program in its own repository.
 |---|---|
 | Tales of Graces f (PS3, BLUS30903) to Tales of Graces f Remastered (PC) | **Works.** Tested in game: load, menus, items, titles, skits, character switch, save points, mixer, combo records. Battles are not fully tested yet. |
 
+## Testers wanted
+
+Protos is in **public testing**. Every save is different, and some fields in the
+save have widths that only a save with data in them can confirm. Each report
+helps to make a complete conversion map.
+
+Please convert your save, play it for a while (menus, battles, area changes,
+quests), and then open an issue with the **Save test report** template. Reports
+of saves that **work** are useful too.
+
 ## 1. Quick start (Windows)
 
 **Option A, standalone program (no Python needed to run it).** Double-click

@@ -7,6 +7,16 @@ copy the output files into the PC save folder and load them in the game.
 Protos is for Tales of Graces f only. Ports for other games are separate
 programs in their own repositories.
 
+## Testers wanted
+
+Protos is in **public testing**. Every save is different, and some fields in the
+save have widths that only a save with data in them can confirm. Each report
+helps to make a complete conversion map.
+
+Please convert your save, play it for a while (menus, battles, area changes,
+quests), and then open an issue with the **Save test report** template. Reports
+of saves that **work** are useful too.
+
 ## What the converter does
 
 1. It reads your decrypted PS3 save (`TOGAPP.BIN`, `PARAM.SFO`) and, if it is
