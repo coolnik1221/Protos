@@ -31,7 +31,7 @@
    must find nothing.
 3. Build the exe yourself with `build_exe.bat` instead of using a downloaded exe.
    The build uses PyInstaller from PyPI.
-4. Compare the SHA-256 of a release file with the value in the release notes.
+4. If a release has an exe, compare its SHA-256 with the value in the release notes.
 
 ## Report a problem
 
