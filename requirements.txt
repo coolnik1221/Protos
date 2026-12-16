@@ -1,0 +1,2 @@
+cryptography   # optional: faster AES (a built-in pure-Python AES is used without it)
+dnfile         # needed once, for "Extract keys"

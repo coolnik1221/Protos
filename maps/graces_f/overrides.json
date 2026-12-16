@@ -1,0 +1,209 @@
+{
+ "size": 79104,
+ "default": "u32",
+ "meta": {
+  "note": "hand-confirmed fields; win over inferred map"
+ },
+ "entries": [
+  {
+   "offset": "0x0",
+   "type": "u32",
+   "conf": 0.5,
+   "note": "PS3=1 (cleared save), PC child-arc samples=0; meaning unknown, converted from PS3"
+  },
+  {
+   "offset": "0x18",
+   "type": "u32",
+   "conf": 1.0,
+   "note": "scenario no. (listParam.sv_sce_no)"
+  },
+  {
+   "offset": "0x76d8",
+   "type": "u32",
+   "conf": 1.0,
+   "note": "play time, frames @60fps (PARAM.SFO 62:29 = 13498241)"
+  },
+  {
+   "offset": "0xb9e0",
+   "type": "u32",
+   "conf": 1.0,
+   "note": "play time copy"
+  },
+  {
+   "offset": "0x10500",
+   "type": "u32",
+   "conf": 1.0,
+   "note": "story-progress counter (listParam.to10). Game compares it with 200,000,000 (adult arc) and 900,000,000 (epilogue). Must come from PS3: the template value forced the child arc."
+  },
+  {
+   "offset": "0x64",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 0 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x84",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 0 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0xc3c",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 1 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0xc5c",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 1 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x1814",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 2 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x1834",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 2 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x23ec",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 3 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x240c",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 3 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x2fc4",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 4 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x2fe4",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 4 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x3b9c",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 5 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x3bbc",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 5 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x4774",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 6 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x4794",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 6 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x534c",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 7 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x536c",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 7 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x5f24",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 8 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x5f44",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 8 exp, exp-to-next, level"
+  },
+  {
+   "offset": "0x6afc",
+   "type": "str",
+   "count": 32,
+   "conf": 1.0,
+   "transform": {
+    "op": "template"
+   },
+   "note": "char 9 custom name: PC stores blank, copy from template"
+  },
+  {
+   "offset": "0x6b1c",
+   "type": "u32",
+   "count": 3,
+   "conf": 1.0,
+   "note": "char 9 exp, exp-to-next, level"
+  }
+ ]
+}

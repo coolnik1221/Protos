@@ -1,0 +1,70 @@
+[h1]Transfer your PS3 save to Tales of Graces f Remastered[/h1]
+
+This guide shows how to move a PS3 save of Tales of Graces f (BLUS30903) to the PC Remastered version with the free tool [b]Protos[/b]. You keep your items, levels, titles, artes, story progress and the clear star. The Extras menu and the epilogue (Lineage & Legacies) are also unlocked if your PS3 game was cleared.
+
+[b]Download:[/b] <GitHub release link>
+
+[h2]Before you start[/h2]
+[list]
+[*]Windows 10 or 11, and the game installed from Steam.
+[*]A [b]decrypted[/b] PS3 save folder (for example from Apollo Save Tool). Encrypted saves do not work.
+[*]For the Extras menu and the epilogue: also the decrypted PS3 [b]system[/b] save (the folder name contains SYSDATA).
+[*]At least one save made on PC. Start a new game and save one time.
+[*]Use only games and saves that you own.
+[/list]
+
+[h2]Step 1: Back up[/h2]
+Copy this folder to a safe place:
+[code]%LOCALAPPDATA%\BANDAI NAMCO Entertainment\Tales of Graces f Remastered\Saved[/code]
+Then turn [b]Steam Cloud off[/b] for the game (Properties > General). If you do not, Steam can put the old files back.
+
+[h2]Step 2: Get Protos running[/h2]
+[list]
+[*][b]Exe:[/b] start Protos.exe. If the release has no exe, double-click build_exe.bat one time (it needs Python 3.7+ only to build).
+[*][b]From source:[/b] double-click run_gui.bat. It finds Python and installs what it needs.
+[/list]
+
+[h2]Step 3: Convert[/h2]
+[olist]
+[*]Select the PC game folder and click [b]Extract keys[/b]. The keys come from your own install. The tool does not include them.
+[*]Select your decrypted PS3 save folder (BLUS30903-...). Put the SYSDATA folder in the same parent folder.
+[*]Select the PC Saved folder and click [b]Scan[/b].
+[*]Select a free target slot.
+[*]Only if the game later says "downloadable content ... cannot be found": tick [b]Leave out DLC that this PC install does not have[/b] and convert again.
+[*]Click [b]Convert[/b]. The self-check in the log must pass.
+[*]Close the game. Click [b]Install[/b]. The tool makes a zip backup of the Saved folder first.
+[/olist]
+
+[h2]Step 4: Load[/h2]
+Start the game and load the slot. If your PS3 game was cleared, the Extras menu shows on the title screen, and the epilogue can load your cleared save.
+
+[h2]How it works (short)[/h2]
+A save port is one of three levels:
+[table]
+[tr][th]Level[/th][th]What changes[/th][th]What the tool must do[/th][/tr]
+[tr][td]1. Byte swap[/td][td]Only byte order, checksum, encryption[/td][td]Swap each field with the correct width[/td][/tr]
+[tr][td]2. Translation[/td][td]Same fields, moved or resized blocks[/td][td]Copy blocks to new offsets and swap[/td][/tr]
+[tr][td]3. Reconstruction[/td][td]Different layout or flag order[/td][td]Decode the meaning, set the PC flags[/td][/tr]
+[/table]
+Graces f game data is [b]level 1[/b]: the PC uses the same layout as the PS3, only little-endian per field. The difficult part is to know the width of each field. The tool gets the widths from the PC game code. The system data has the same layout too, but the tool copies only the unlock flags, so your PC settings stay. The DLC option and the Extras flags are small level 3 patches that come from your PS3 data. Your PC save gives only the container (encryption, wrapper, thumbnail). The tool never invents a game value.
+
+[h2]Tested with the following data[/h2]
+Besides the author's own completed save, these public PS3 saves from GameFAQs (Tales of Graces f, PS3 save section) were used for testing. The number is the GameFAQs save ID. Thanks to the uploaders.
+[table]
+[tr][th]Save[/th][th]Uploader[/th][th]Content[/th][th]Result on PC[/th][/tr]
+[tr][td]Author's own save[/td][td]-[/td][td]Cleared main game, about 62 h[/td][td]Works: items, mixer, titles, skits, artes, Extras menu, epilogue[/td][/tr]
+[tr][td]22435 (APPDATA02)[/td][td]andrescapo[/td][td]Level 200, post-game, Lhant[/td][td]Loads. Needs the DLC option. Cannot change areas, no quest markers (open issue)[/td][/tr]
+[tr][td]22571 (APPDATA04)[/td][td]Brotorias[/td][td]Level 104, post-game[/td][td]Loads. Empty battle party, very high damage taken (open issue)[/td][/tr]
+[tr][td]22571 (APPDATA05)[/td][td]Brotorias[/td][td]Level 200[/td][td]Converts, self-check passes. Not fully tested in game[/td][/tr]
+[tr][td]23911 (APPDATA00)[/td][td]Vengeance Joe[/td][td]Level 11, early game[/td][td]Converts, self-check passes. Not fully tested in game[/td][/tr]
+[/table]
+
+[h2]Known issues[/h2]
+[list]
+[*]Some internet saves still have problems: one level 200 save cannot change areas (no quest markers), and one level 104 save has an empty battle party and very high damage taken. These are under investigation.
+[*]Battles are not fully tested.
+[*]Fields that the game code never reads have guessed widths. The log shows how many.
+[/list]
+
+[h2]Problems?[/h2]
+Restore your backup, then report the problem on the GitHub page. Attach the converter log, the game's Player.log (copy it right after a crash) and, if you can, the save.
