@@ -11,7 +11,7 @@
    reads that field. Inference (`protos/infer.py`) is only for fields that the
    code never reads.
 4. **Round-trip gate.** Every PC sample must decode and encode back to the same
-   bytes before a plugin is used.
+   bytes before the converter uses it.
 
 ## Repository layout
 
@@ -19,11 +19,11 @@
 |---|---|
 | `protos/core.py` | Jobs shared by the GUI and the CLI: keys, scan, convert, self-check, install with backup |
 | `protos/gui.py`, `protos/cli.py` | Desktop app (tkinter) and command line |
-| `protos/plugin.py` | Plugin interface for one game |
+| `protos/plugin.py` | Interface between the shared code and the game module |
 | `protos/fieldmap.py` | Map format, per-field swap engine, record regularization, coverage report |
 | `protos/infer.py`, `protos/constraints.py` | Width inference for fields that the code never reads |
 | `protos/crypto.py`, `protos/keys.py` | AES and PBKDF2, key extraction from the game's own DLL |
-| `protos/games/graces_f.py` | Tales of Graces f plugin (PS3 reader, PC container, slot list, system flags, DLC stamps) |
+| `protos/games/graces_f.py` | Tales of Graces f module (PS3 reader, PC container, slot list, system flags, DLC stamps) |
 | `maps/graces_f/` | Field maps (see below) |
 | `tools/re/` | Reverse-engineering scripts that build the maps from `GameNative.dll` |
 | `docs/` | Release notes and the Steam guide |
@@ -55,9 +55,3 @@ python structs.py                            # struct_fields.json
 Some scripts were written for one investigation and keep fixed addresses for
 this game build. They document how each fact was found. Check a script before
 you run it against a different game version.
-
-## Add a game
-
-Add `protos/games/<name>.py` that implements the `GamePlugin` interface
-(`read_<platform>`, `decode_pc`, `encode_pc`, `build`) and a `maps/<name>/`
-folder. Pass the round-trip gate, then build the map with code evidence first.

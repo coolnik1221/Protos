@@ -1,13 +1,12 @@
-# Protos: convert console saves to their PC ports
+# Protos: Tales of Graces f save converter, PS3 to PC Remastered
 
 Protos converts a decrypted PS3 save into files that you can drop into the
-PC port's save folder. It is built so that more games can be added, each as
-one plugin.
+PC port's save folder. Protos is for Tales of Graces f only. Each other game
+port is a separate program in its own repository.
 
 | Game | Status |
 |---|---|
 | Tales of Graces f (PS3, BLUS30903) to Tales of Graces f Remastered (PC) | **Works.** Tested in game: load, menus, items, titles, skits, character switch, save points, mixer, combo records. Battles are not fully tested yet. |
-| Tales of Xillia, Persona 4 Arena / Ultimax, Tales of Eternia (PSP), Sonic Colors (Wii) | Planned. See section 6. |
 
 ## 1. Quick start (Windows)
 
@@ -132,7 +131,7 @@ protos/
   core.py        jobs shared by CLI and GUI (keys, scan, convert + self-check, install with backup)
   gui.py         desktop app (tkinter)
   cli.py         command line
-  plugin.py      GamePlugin interface
+  plugin.py      interface between shared code and the game module
   fieldmap.py    map format, swap engine, array regularization, coverage report
   infer.py       width inference for fields the code never touches
   crypto.py, keys.py
@@ -141,17 +140,3 @@ maps/graces_f/   fieldmap.json (inferred), code_fields.json (from code), code_ev
 tools/re/        disassembly and harvest scripts that produce code_fields.json
 local/           keys extracted from YOUR install (never shipped)
 ```
-
-## 6. Adding a game
-
-A plugin implements `read_<platform>` (source save to a raw big-endian or
-little-endian block), `decode_pc` and `encode_pc` (the PC container), and
-`build`. Gate: every PC sample must decode and encode back to identical bytes.
-Then build the map with the steps in section 3.
-
-| Planned | Notes |
-|---|---|
-| Tales of Xillia (PS3) | Same engine family as Graces f. Same PS3 reader, and the code tools should carry over. |
-| Persona 4 Arena / Ultimax (PS3) | Different engine. The PC container must be found first. |
-| Tales of Eternia (PSP) | PSP saves are encrypted with a per-game key. PSP is little-endian, so the map may be close to identity. |
-| Sonic Colors (Wii) | Needs a Wii save reader (`data.bin` or a Dolphin export). Wii is big-endian. |

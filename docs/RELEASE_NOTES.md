@@ -4,8 +4,8 @@ Protos (formerly ps3port) converts a decrypted PS3 save of *Tales of Graces f* (
 save files for *Tales of Graces f Remastered* on PC (Steam app 2530980). You
 copy the output files into the PC save folder and load them in the game.
 
-The tool is a framework. Each game is one plugin and one field map. Graces f is
-the first plugin. Other games are planned (see "Roadmap").
+Protos is for Tales of Graces f only. Ports for other games are separate
+programs in their own repositories.
 
 ## What the converter does
 
@@ -138,8 +138,3 @@ copy it right after a crash), and the save if you can share it.
 
 Use this tool only with games and saves that you own. The tool contains no game
 code, no keys and no game data. It reads the keys from your own install.
-
-## Roadmap
-
-Tales of Xillia (PS3), Persona 4 Arena / Ultimax (PS3), Tales of Eternia (PSP),
-Sonic Colors (Wii). Each needs a source reader, a PC container codec and a map.

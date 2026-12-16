@@ -9,7 +9,7 @@ from . import core
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Protos: console save -> PC port")
+        self.title("Protos: Tales of Graces f PS3 save -> PC Remastered")
         self.geometry("820x620")
         self.q = queue.Queue()
         self.games = core.list_games()
